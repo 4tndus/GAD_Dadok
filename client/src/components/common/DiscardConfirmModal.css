@@ -1,0 +1,120 @@
+.discard-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 11000; /* Same as LogoutModal */
+}
+
+.discard-modal-container {
+  background-color: #F7F7F7;
+  border-radius: 16px;
+  box-shadow: 0px 0px 10px 0px rgba(175, 144, 141, 0.16);
+  padding: 18px 30px 24px 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: fit-content;
+  min-width: 330px;
+  box-sizing: border-box;
+}
+
+.discard-modal-header {
+  width: 100%;
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 0;
+}
+
+.discard-close-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+}
+
+.discard-close-btn img {
+  width: 12px;
+  height: 12px;
+}
+
+.discard-modal-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+  width: 100%;
+}
+
+.discard-title {
+  font-family: 'Pretendard', sans-serif;
+  color: #434141;
+  margin: 0;
+  text-align: center;
+}
+
+.discard-message {
+  font-family: 'Pretendard', sans-serif;
+  color: #565454;
+  text-align: center;
+  padding: 0px;
+  margin: 0;
+}
+
+.discard-message p {
+  margin: 0;
+}
+
+.discard-modal-footer {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+}
+
+.btn-cancel-discard {
+  width: 153px;
+  height: 44px;
+  background-color: #E6E5E5;
+  color: #565454;
+  border: none;
+  border-radius: 8px;
+  font-family: 'Pretendard', sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.btn-cancel-discard:hover {
+  background-color: #D7D7D7;
+}
+
+.btn-confirm-discard {
+  width: 153px;
+  height: 44px;
+  background-color: var(--orange-point);
+  color: #FAFAFA;
+  border: none;
+  border-radius: 8px;
+  font-family: 'Pretendard', sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.btn-confirm-discard:hover {
+  background-color: var(--orange-600);
+}

@@ -1,0 +1,217 @@
+.meet-page {
+  background-color: #F7F7F7;
+  min-height: 100vh;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow-x: hidden;
+  box-sizing: border-box;
+}
+
+.meet-content {
+  margin-top: 88px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 48px;
+  z-index: 1;
+  width: 100%;
+  max-width: 1089px;
+  padding: 0 20px;
+  box-sizing: border-box;
+}
+
+.question-section {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  align-items: center;
+  width: 100%;
+}
+
+.meet-book-tag {
+  color: var(--gray-500);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 28px;
+  margin: 0;
+  text-align: center;
+}
+
+.meet-step-indicator {
+  color: var(--gray-300);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 28px;
+  margin: 0;
+  text-align: center;
+}
+
+.meet-question {
+  color: var(--gray-950);
+  text-align: center;
+  margin: 0;
+  word-break: keep-all;
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.meet-context-box {
+  background-color: rgba(14, 14, 14, 0.02);
+  backdrop-filter: blur(4px);
+  border-radius: 8px;
+  padding: 24px 30px;
+  width: 100%;
+  max-width: 1056px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  align-items: flex-start;
+}
+
+.meet-context {
+  color: var(--gray-600);
+  text-align: left;
+  margin: 0;
+  word-break: keep-all;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.quote-section {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+  width: 100%;
+}
+
+.quote-section .quote-bar {
+  width: 2px;
+  background-color: var(--gray-700);
+  flex-shrink: 0;
+  border-radius: 1px;
+}
+
+.quote-section .quote-text {
+  color: var(--gray-700);
+  text-align: left;
+  margin: 0;
+  word-break: keep-all;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.start-section {
+  display: flex;
+  justify-content: center;
+}
+
+.timer-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 48px;
+  width: 100%;
+  margin-bottom: 240px;
+}
+
+.timer-display {
+  font-family: 'Mustica Pro', 'Pretendard', sans-serif;
+  font-size: 160px;
+  font-weight: 600;
+  line-height: 224px;
+  letter-spacing: -0.02em;
+  color: var(--gray-950);
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  margin: 0;
+}
+
+.active-button-group {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: center;
+}
+
+.record-start-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  background-color: var(--orange-point);
+  color: var(--gray-50);
+  padding: 0 32px;
+  height: 64px;
+  width: 256px;
+  border-radius: 37.5px;
+  border: none;
+  cursor: pointer;
+  box-sizing: border-box;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 27px;
+  transition: background-color 0.2s ease;
+}
+
+.record-start-button:hover {
+  background-color: var(--orange-600);
+}
+
+.start-section .record-start-button {
+  width: 201px; /* Figma start button width */
+}
+
+.nav-button.secondary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 0 32px;
+  height: 64px;
+  width: 155px; /* Figma pause button width */
+  border-radius: 37.5px;
+  border: none;
+  background-color: var(--gray-150);
+  color: var(--gray-800);
+  cursor: pointer;
+  box-sizing: border-box;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 27px;
+  transition: background-color 0.2s ease;
+}
+
+.nav-button.secondary:hover {
+  background-color: var(--gray-200);
+}
+
+.meet-illustration {
+  margin-top: 60px;
+  width: 100%;
+  max-width: 1440px;
+  height: auto;
+  pointer-events: none;
+  z-index: 0;
+  display: flex;
+  justify-content: center;
+}
+
+.meet-illustration img {
+  width: 100%;
+  display: block;
+}
+
+@media (max-height: 800px) {
+  .meet-content {
+    margin-top: 60px;
+  }
+  .meet-illustration {
+    opacity: 0.5;
+  }
+}

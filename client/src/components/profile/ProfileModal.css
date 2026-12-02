@@ -1,0 +1,345 @@
+/* ProfileModal.css */
+
+.profile-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5); /* Figma "dim" */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 10000;
+}
+
+.profile-modal-container {
+  width: 438px;
+  background-color: #FAFAFA;
+  border-radius: 12px;
+  box-shadow: 0px 0px 10px 0px rgba(175, 144, 141, 0.16);
+  padding: 18px 24px 24px 24px;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.profile-modal-header {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 0;
+}
+
+.close-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+h2.section-title {
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: #434141;
+  margin: 0 0 34px 0;
+}
+
+.profile-setup-section .section-title {
+  margin-bottom: 12px; /* 🚩 프로필 설정 타이틀 하단 마진 대폭 축소 (34px -> 12px) */
+}
+
+.account-management-section .section-title {
+  margin-bottom: 18px;
+}
+
+.profile-picture-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px; /* 🚩 하단 마진 축소 (19px -> 12px) */
+}
+
+.profile-image-circle {
+  position: relative;
+  width: 103px;
+  height: 103px;
+  border-radius: 50%;
+  border: 1px solid #D7D7D7;
+  background-color: #F2F1F1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: visible;
+}
+
+.profile-image-circle img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.placeholder-circle {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background-color: #C1C0C0;
+}
+
+.camera-badge {
+  position: absolute;
+  right: -0.5px;
+  bottom: 0;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background-color: #f8675a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6.5px 5px;
+  box-sizing: border-box;
+}
+
+.camera-badge img {
+  width: 14px;
+  height: 11px;
+  transform: translateX(0.5px);
+}
+
+.profile-image-delete-text-btn {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px 8px;
+  color: var(--gray-400, #C1C0C0);
+  font-family: 'Pretendard', sans-serif;
+  transition: color 0.2s ease;
+}
+
+.profile-image-delete-text-btn:hover {
+  color: var(--gray-600, #797777);
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+  margin-bottom: 12px;
+}
+
+.input-label {
+  font-family: 'Pretendard', sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  color: #949292;
+}
+
+.nickname-input-container {
+  width: 100%;
+  height: 52px;
+  background-color: #FAFAFA;
+  border: 1px solid #D7D7D7;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  box-sizing: border-box;
+}
+
+.nickname-input-container:focus-within {
+  border-color: var(--orange-point);
+}
+
+.nickname-input-container.error {
+  border-color: var(--orange-point);
+}
+
+.nickname-error-text {
+  font-family: 'Pretendard', sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--orange-point);
+  margin: 0;
+}
+
+.nickname-input-container input {
+  border: none;
+  background: none;
+  outline: none;
+  font-family: 'Pretendard', sans-serif;
+  font-size: 16px;
+  color: #434141;
+  width: 70%;
+}
+
+.input-tools {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.char-count {
+  font-family: 'Pretendard', sans-serif;
+  font-size: 16px;
+  color: #797777;
+}
+
+.delete-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  box-sizing: border-box;
+}
+
+.delete-btn img {
+  width: 100%;
+  height: 100%;
+}
+
+.profile-setup-section {
+  display: flex;
+  flex-direction: column;
+}
+
+.save-btn {
+  align-self: flex-end;
+  width: fit-content;
+  height: 44px;
+  border: none;
+  border-radius: 8px;
+  padding: 0 22px;
+  font-family: 'Pretendard', sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 0;
+  transition: all 0.2s ease;
+}
+
+.save-btn.active {
+  background-color: var(--orange-point);
+  color: #FAFAFA;
+}
+
+.save-btn.active:hover {
+  background-color: var(--orange-600);
+}
+
+.save-btn.disabled {
+  background-color: var(--Gray-scale-gray-100, #E6E5E5);
+  color: var(--Gray-scale-gray-400, #C1C0C0);
+  cursor: not-allowed;
+}
+
+.divider {
+  width: 100%;
+  height: 1px;
+  background-color: #F2F1F1;
+  margin: 12px 0; /* 🚩 구분선 위아래 마진 축소 (18px -> 12px) */
+}
+
+.connected-account-box {
+  width: 100%;
+  height: 52px;
+  background-color: #FAFAFA;
+  border: 1px solid #D7D7D7;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+  box-sizing: border-box;
+  gap: 12px;
+}
+
+.kakao-logo-badge {
+  width: 16px;
+  height: 16px;
+  background-color: #FEE500;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.kakao-logo-badge img {
+  display: block;
+  transform: translate(0px, 0.4px); /* 🚩 로고 위치를 미세하게 아래로 보정 */
+}
+
+.google-logo-badge {
+  display: flex;
+  width: 16px;
+  height: 16px;
+  box-sizing: border-box;
+  justify-content: center;
+  align-items: center;
+  border-radius: 50%;
+  background: var(--Gray-scale-gray-100, #F2F1F1);
+}
+
+.google-logo-badge svg {
+  width: 8.4px;
+  height: 8.4px;
+  flex-shrink: 0;
+  display: block;
+  transform: translateX(0.5px);
+}
+
+.email-text {
+  font-family: 'Pretendard', sans-serif;
+  font-size: 16px;
+  color: #434141;
+}
+
+.account-actions {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  margin-top: 18px;
+  gap: 2px;
+}
+
+.action-item {
+  width: 100%;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 14px;
+  background: none;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  box-sizing: border-box;
+  transition: background-color 0.2s ease;
+}
+
+.action-item span {
+  font-family: 'Pretendard', sans-serif;
+  font-size: 16px;
+  color: #434141;
+}
+
+.action-item:hover {
+  background-color: #F2F1F1;
+}

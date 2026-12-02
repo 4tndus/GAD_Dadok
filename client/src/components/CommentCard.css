@@ -1,0 +1,40 @@
+.comment-card-container {
+  background-color: var(--white);
+  border: 1.2px solid var(--gray-100);
+  border-radius: 12px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.comment-card-container.title-only {
+  gap: 0;
+}
+
+.comment-card-title {
+  color: var(--gray-950);
+  line-height: 1.5;
+}
+
+.comment-card-quote-section {
+  display: flex;
+  align-items: flex-start; /* Changed to flex-start for better multi-line support */
+  gap: 16px;
+  width: 100%;
+}
+
+.comment-card-quote-bar {
+  width: 2px;
+  align-self: stretch;
+  background-color: var(--gray-700);
+  flex-shrink: 0;
+}
+
+.comment-card-quote-text {
+  color: var(--gray-600);
+  line-height: 1.5;
+  flex: 1;
+}

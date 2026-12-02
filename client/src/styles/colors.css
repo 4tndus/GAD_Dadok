@@ -1,0 +1,29 @@
+:root {
+  /* Basic Color */
+  --white: #FFFFFF;
+  --black: #0E0E0E;
+
+  /* Key Color */
+  --orange-25: #FFF9F8;
+  --orange-50: #FCF1F1;
+  --orange-100: #FDD0CC;
+  --orange-200: #FCB9B3; 
+  --orange-300: #FA9990;
+  --orange-400: #F9857B;
+  --orange-point: #F8675A;
+  --orange-600: #F45B4D;
+  
+  /* Gray Scale */
+  --gray-50: #FAFAFA;
+  --gray-100: #F2F1F1;
+  --gray-150: #E6E5E5;
+  --gray-200: #D7D7D7;
+  --gray-300: #C1C0C0;
+  --gray-400: #A5A4A4;
+  --gray-500: #949292;
+  --gray-600: #797777;
+  --gray-700: #6E6C6C;
+  --gray-800: #565454;
+  --gray-900: #434141;
+  --gray-950: #333232;
+}

@@ -1,0 +1,354 @@
+/* ========================================= */
+/* 1. 메인 페이지 전체 구조 및 배경 */
+/* ========================================= */
+.main-page-container {
+  display: flex;
+  width: 100%;
+  /* 🚩 수현님 요청: 세로 중앙 정렬을 위해 전체 높이 확보 */
+  min-height: calc(100vh - 64px); 
+  flex-direction: column;
+  align-items: flex-start;
+  box-sizing: border-box;
+  background-color: #F7F7F7;
+}
+
+/* 상단 고정 헤더 (타이틀 + 책 목록 탭) */
+.main-sticky-header {
+  position: sticky;
+  top: 0; 
+  background-color: #F7F7F7; 
+  z-index: 10; 
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0; /* 헤더 크기 유지 */
+}
+
+/* ========================================= */
+/* 2. 상단 타이틀 및 액션 버튼 영역 */
+/* ========================================= */
+.main-top-section {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-self: stretch;
+  /* 🚩 피그마: 상단 58px, 좌/우 48px, 하단 43px 반영 */
+  padding: 58px 48px 43px 48px; 
+  box-sizing: border-box;
+}
+
+.title-and-buttons-wrapper {
+  display: flex;
+  /* 🚩 수현님 요청: 너비를 넓히면 늘어나고 좁히면 줄어드는 가변 간격(Auto) 설정 */
+  justify-content: space-between; 
+  align-items: center; /* 🚩 타이틀과 버튼을 상하 중앙 정렬 */
+  width: 100%;
+}
+
+.title-wrapper {
+  display: flex;
+  flex-direction: column;
+  /* 🚩 좌측 패딩은 부모(.main-top-section)의 48px에 의해 고정됨 */
+}
+
+.title-highlight-row {
+  display: flex;
+  gap: 0;
+}
+
+.title-highlight {
+  color: var(--Key-color-orange-point, #F8675A);
+  font-family: Pretendard;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 140%;
+}
+
+.title-normal {
+  color: var(--Gray-scale-gray-900, #434141);
+  font-family: Pretendard;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 140%;
+}
+
+.action-buttons-container {
+  display: flex;
+  flex-shrink: 0;
+  /* 🚩 타이틀과의 수직 정렬을 맞추기 위해 상단 마진 제거 */
+  margin-top: 0; 
+  /* 🚩 우측 패딩은 부모(.main-top-section)의 48px에 의해 고정됨 */
+}
+
+/* ========================================= */
+/* 3. 탭(BookList) 및 코멘트 리스트 영역 */
+/* ========================================= */
+.book-list-wrapper {
+  width: 100%;
+  padding: 0 48px; 
+  box-sizing: border-box;
+  display: flex;
+  justify-content: flex-start; /* 🚩 탭 메뉴를 왼쪽 48px 지점부터 시작하도록 강제 */
+}
+
+.comment-list-wrapper {
+  width: 100%;
+  padding: 34px 48px; /* 🚩 피그마: 상하 여백 34px, 좌우 48px */
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ========================================= */
+/* 4. [Case 1] 멤버 대기 화면 (초대코드) */
+/* ========================================= */
+.waiting-wrapper {
+  display: flex;
+  width: 340px;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  margin: 100px auto; 
+}
+
+.waiting-title {
+  align-self: stretch;
+  color: var(--Gray-scale-gray-700, #6E6C6C);
+  text-align: center;
+  font-family: Pretendard;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 150%; 
+}
+
+.invite-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.invite-code-container {
+  display: flex;
+  gap: 5px;
+  cursor: pointer;
+}
+
+.code-box {
+  display: flex;
+  width: 64px;
+  height: 82px;
+  padding: 24px;
+  justify-content: center;
+  align-items: center;
+  border-radius: 8px;
+  border: 1px solid var(--Gray-scale-gray-200, #D7D7D7);
+  background: var(--Gray-scale-White, #FFF);
+  box-sizing: border-box; 
+  color: var(--Gray-scale-gray-950, #333232);
+  font-family: Pretendard;
+  font-size: 24px;
+  font-weight: 700;
+  transition: background 0.2s ease; 
+}
+
+.invite-code-container:hover .code-box {
+  background: var(--Gray-scale-gray-100, #F2F1F1);
+}
+
+.copy-helper-text {
+  color: var(--Gray-scale-gray-300, #C1C0C0);
+  text-align: center;
+  font-family: Pretendard;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 150%; 
+}
+
+/* ========================================= */
+/* 5. [Case 2] 기록 없음 화면 (Empty State) */
+/* ========================================= */
+
+.empty-wrapper {
+  display: flex;
+  width: fit-content; /* 🚩 수현님 요청: 고정 너비(239px) 대신 컨텐츠에 맞게(Hug) 설정 */
+  flex-direction: column;
+  align-items: center;
+  gap: 11px;
+  /* 🚩 수현님 요청: 정중앙 정렬을 하되 위쪽 여백을 50px 적게 설정 (위로 50px 올림) */
+  margin: auto; 
+  transform: translateY(-50px); 
+  box-sizing: border-box;
+}
+
+.empty-illustrations {
+  height: 103px;
+  align-self: stretch;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* 🚩 일러스트 선택자를 svg -> img로 변경! (치수 유지) */
+.empty-illustrations img {
+  width: 134.597px; /* PNG 이미지 가로폭 고정 */
+  height: 86.848px; /* PNG 이미지 세로폭 고정 (비율 유지) */
+  object-fit: contain; /* 이미지가 찌그러지지 않도록 방지 */
+}
+
+.empty-text {
+  align-self: stretch;
+  color: var(--Gray-scale-gray-400, #A5A4A4);
+  text-align: center;
+  font-family: Pretendard;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 150%;
+}
+
+/* ========================================= */
+/* 6. [Case 3] 회고 완료 후 책 선택 화면 */
+/* ========================================= */
+.cycle-finished-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: auto;
+  transform: translateY(-30px); 
+  box-sizing: border-box;
+}
+
+.congrats-text {
+  align-self: stretch;
+  color: var(--Gray-scale-gray-900, #434141);
+  text-align: center;
+  font-family: Pretendard;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 150%; 
+}
+
+.next-step-text {
+  margin-top: 4px;
+  color: var(--Gray-scale-gray-700, #6E6C6C);
+  text-align: center;
+  font-family: Pretendard;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 150%;
+  align-self: stretch;
+}
+
+.cycle-illustration {
+  margin-top: 38px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.cycle-illustration img {
+  width: 120px; 
+  height: auto;
+  object-fit: contain;
+}
+
+.go-select-book-btn {
+  margin-top: 40px;
+  display: flex;
+  width: 135px;
+  padding: 10px 22px;
+  justify-content: center;
+  align-items: center;
+  gap: 2px;
+  border-radius: 8px;
+  background: var(--Key-color-orange-point, #F8675A);
+  border: none;
+  cursor: pointer;
+  
+  color: var(--Gray-scale-gray-50, #FAFAFA);
+  text-align: center;
+  font-family: Pretendard;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 150%;
+  box-sizing: border-box;
+  transition: background-color 0.2s ease;
+}
+
+.go-select-book-btn:hover {
+  background: var(--orange-600, #F45B4D);
+}
+
+/* ========================================= */
+/* 7. AI 오류 모달 (AI Error Modal)         */
+/* ========================================= */
+.ai-error-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(14, 14, 14, 0.4);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 10000;
+}
+
+.ai-error-modal {
+  width: 320px;
+  background-color: #FFFFFF;
+  border-radius: 16px;
+  padding: 32px 24px 24px;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-sizing: border-box;
+}
+
+.ai-error-modal .modal-content {
+  margin-bottom: 24px;
+}
+
+.ai-error-modal .modal-title {
+  font-family: Pretendard;
+  font-size: 20px;
+  font-weight: 700;
+  color: #333232;
+  margin-bottom: 12px;
+  margin-top: 0;
+}
+
+.ai-error-modal .modal-message {
+  font-family: Pretendard;
+  font-size: 15px;
+  font-weight: 400;
+  color: #6E6C6C;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.ai-error-modal .modal-footer {
+  width: 100%;
+}
+
+.ai-error-modal .confirm-btn {
+  width: 100%;
+  padding: 14px;
+  font-family: Pretendard;
+  font-size: 16px;
+  font-weight: 600;
+  color: #FAFAFA;
+  background-color: #F8675A;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: opacity 0.2s;
+  box-sizing: border-box;
+}
+
+.ai-error-modal .confirm-btn:hover {
+  opacity: 0.9;
+}

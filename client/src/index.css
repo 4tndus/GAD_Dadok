@@ -1,0 +1,14 @@
+@import './styles/colors.css';
+@import './styles/typography.css';
+
+body {
+  margin: 0;
+  font-family: var(--font-family);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Ensure form interactive elements inherit font-family from the body */
+button, input, textarea, select {
+  font-family: inherit;
+}

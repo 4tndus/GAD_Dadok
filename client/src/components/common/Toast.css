@@ -1,0 +1,63 @@
+.toast-container {
+  display: flex;
+  width: 320px;
+  height: 52px;
+  padding: 12px 16px;
+  justify-content: space-between;
+  align-items: center;
+  border-radius: 8px;
+  background: var(--Gray-scale-gray-800, #565454);
+  box-sizing: border-box;
+
+  /* 🚩 수현님 정밀 요청: 오른쪽 48px, 아래 44px 고정 */
+  position: fixed;
+  right: 48px; 
+  bottom: 44px;
+  
+  z-index: 10000;
+  animation: slideUpToast 0.3s ease-out forwards;
+}
+
+/* 🚩 퇴장 애니메이션 연결 */
+.toast-container.fade-out {
+  animation: slideDownToast 0.3s ease-in forwards;
+}
+
+.toast-left {
+  display: flex;
+  align-items: center;
+  gap: 8px; /* 체크박스와 텍스트 간격 8px */
+}
+
+.toast-text {
+  width: 202px;
+  color: var(--Gray-scale-gray-100, #F2F1F1);
+  font-family: Pretendard;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 150%;
+}
+
+.toast-close-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  padding: 0;
+  width: 12px;
+  height: 12px;
+  flex-shrink: 0;
+}
+
+/* 🚩 뜰 때 (아래에서 위로) */
+@keyframes slideUpToast {
+  from { transform: translateY(20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+/* 🚩 사라질 때 (위에서 아래로) */
+@keyframes slideDownToast {
+  from { transform: translateY(0); opacity: 1; }
+  to { transform: translateY(20px); opacity: 0; }
+}

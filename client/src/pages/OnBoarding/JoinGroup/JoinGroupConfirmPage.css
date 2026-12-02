@@ -1,0 +1,198 @@
+.join-confirm-container {
+  width: 100%;
+  height: 100vh;
+  background-color: var(--background, #F7F7F7);
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+
+.join-confirm-main {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding-bottom: 40px;
+}
+
+.join-confirm-content-wrapper {
+  width: 390px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 68px; /* Body와 Button Group 사이 간격 */
+  margin-top: 15vh;
+}
+
+/* 1/2 표시 전용 스타일 */
+.onboarding-step-indicator {
+  width: 100%;
+  height: 24px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: -21px; /* 47px gap을 맞추기 위한 조정 */
+}
+
+.join-confirm-body {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 47px; /* Title과 Card 사이 간격 */
+  align-items: center;
+}
+
+.join-confirm-title {
+  color: var(--gray-950);
+  text-align: center;
+  font-family: 'Pretendard', sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.4;
+  margin: 0;
+  width: 100%;
+}
+
+.group-info-card {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 32px; /* Image와 Details 사이 간격 */
+  align-items: center;
+}
+
+.group-profile-img-wrapper {
+  width: 103px;
+  height: 103px;
+  border-radius: 50%;
+  border: 1px solid var(--gray-200);
+  overflow: hidden;
+  background-color: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+.group-profile-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.group-placeholder-img {
+  width: 55.591px;
+  height: 53.569px;
+  object-fit: contain;
+}
+
+.group-details-box {
+  display: flex !important;
+  padding: 16px 20px !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  gap: 12px !important;
+  align-self: stretch !important;
+  border-radius: 12px !important;
+  border: 1px solid var(--gray-200, #D7D7D7) !important;
+  background: var(--gray-50, #FAFAFA) !important;
+  box-sizing: border-box !important;
+}
+
+.group-detail-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  align-self: stretch;
+  height: auto; /* 피그마 스펙대로 높이 auto 적용 */
+}
+
+.detail-label {
+  display: inline-block !important;
+  width: 64px !important; /* 피그마 가이드대로 64px 고정 강제 적용 */
+  height: auto !important; /* 피그마 스펙대로 높이 auto 고정 강제 적용 */
+  color: var(--gray-600);
+  font-family: 'Pretendard', sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.5;
+  flex-shrink: 0;
+  white-space: nowrap; /* 라벨 텍스트가 절대 두 줄로 줄바꿈되지 않도록 고정 */
+}
+
+.detail-value {
+  flex: 1 0 0 !important;
+  min-width: 0 !important; /* flex 아이템이 겹쳐지거나 오버플로우되지 않도록 최소 너비 0 고정 */
+  color: var(--gray-900, #434141) !important;
+  font-family: 'Pretendard', sans-serif !important;
+  font-size: 16px !important;
+  font-style: normal !important;
+  font-weight: 600 !important;
+  line-height: 150% !important; /* 24px */
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap; /* 값 텍스트 역시 한 줄 정렬을 유지하며 말줄임표(...) 처리되도록 고정 */
+}
+
+.detail-divider {
+  width: 100% !important;
+  height: 0 !important;
+  border-top: 1.2px dashed var(--gray-200) !important;
+  margin: 0 !important; /* flex gap의 12px가 자연스럽게 간격을 처리하도록 마진 0 적용 */
+  flex-shrink: 0 !important;
+  display: block !important;
+}
+
+/* 버튼 그룹 인터랙션 포함 */
+.join-confirm-button-group {
+  width: 100%;
+  display: flex;
+  gap: 12px;
+  margin-top: 19px;
+}
+
+.join-confirm-prev-btn {
+  width: 96px;
+  height: 52px;
+  background-color: var(--gray-150);
+  color: var(--gray-800);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Pretendard', sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+  transition: background-color 0.2s ease;
+}
+
+.join-confirm-prev-btn:hover {
+  background-color: var(--gray-200);
+}
+
+.join-confirm-next-btn {
+  flex: 1;
+  height: 52px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Pretendard', sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+  transition: background-color 0.2s ease;
+}
+
+.join-confirm-next-btn.active {
+  background-color: var(--orange-point);
+  color: var(--white);
+}
+
+.join-confirm-next-btn.active:hover {
+  background-color: var(--orange-600);
+}
+

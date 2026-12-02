@@ -1,0 +1,25 @@
+.login-gnb-container {
+  width: 100%;
+  height: 64px;
+  flex-shrink: 0; /* flex container에서 줄어들지 않도록 고정 */
+  background-color: #FAFAFA; /* Gray scale/gray-50 */
+  border-bottom: 1px solid #F2F1F1; /* Gray scale/gray-100 */
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.login-gnb-inner {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  padding: 0 24px; /* 화면 왼쪽 끝에서 항상 24px 고정 */
+}
+
+/* 로고 위치 정밀 조정 (Figma: top 15.18px) */
+.login-gnb-inner svg {
+  margin-top: -1.45px; /* (64 - 35.64) / 2 = 14.18. 15.18이 되려면 위에서 1px 더 밀어야함 */
+}

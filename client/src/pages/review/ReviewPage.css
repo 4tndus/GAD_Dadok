@@ -1,0 +1,142 @@
+.review-page {
+  height: 100vh;
+  width: 100vw;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background-color: var(--white);
+}
+
+.page-layout {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+.main-content {
+  flex: 1;
+  background-color: #F7F7F7;
+  overflow-y: auto;
+}
+
+.review-container {
+  padding: 58px 48px 72px 48px;
+  position: relative;
+  background-color: #F7F7F7;
+}
+
+.review-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 46px;
+  position: relative;
+}
+
+.header-text-wrapper h1 {
+  color: var(--gray-900);
+  margin: 0;
+}
+
+.header-text-wrapper .highlight {
+  color: var(--orange-point);
+}
+
+.header-illustration {
+  width: 280px;
+  height: auto;
+  position: absolute;
+  right: 48px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.header-illustration img {
+  width: 100%;
+  height: auto;
+}
+
+.review-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.review-card {
+  background-color: var(--gray-50);
+  border: 1px solid var(--gray-150);
+  border-radius: 8px;
+  padding: 27px 24px 27px 36px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.review-card:hover .card-icon {
+  color: var(--gray-700);
+}
+
+.card-content {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  flex: 1;
+}
+
+.card-top {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.card-title {
+  color: var(--gray-900);
+  margin: 0;
+  line-height: 1.5;
+}
+
+.card-date {
+  color: var(--gray-500);
+  margin: 0;
+  line-height: 1.5;
+  padding-bottom: 2px; /* Visual alignment with title */
+}
+
+.card-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.book-tag {
+  background-color: var(--gray-100);
+  color: var(--gray-800);
+  padding: 4px 12px;
+  border-radius: 4px;
+  white-space: nowrap;
+  font-family: 'Pretendard', sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 32px;
+  box-sizing: border-box;
+}
+
+.card-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--gray-300);
+  margin-left: 20px;
+}
+
+.card-icon svg {
+  width: 24px;
+  height: 24px;
+}

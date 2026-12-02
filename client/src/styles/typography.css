@@ -1,0 +1,109 @@
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css");
+
+/* 기본 폰트 설정 */
+:root {
+  --font-family: 'Pretendard', -apple-system, sans-serif;
+}
+
+/* 공통 초기화 스타일 - 모든 텍스트 클래스에 공통 적용 */
+.text-base {
+  font-family: var(--font-family);
+  margin: 0;
+  padding: 0;
+  letter-spacing: -0.02em;
+}
+
+/* --- Title Styles --- */
+.Title-T01_B {
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.Title-T02_B {
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.Title-T03_B {
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.Title-T03_SB {
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.Title-T04_B {
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.Title-T04_SB {
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+
+/* --- Body Styles --- */
+.body-B01_B {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+.body-B01_SB {
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+.body-B01_R {
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+.body-B02_B {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+.body-B02_SB {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+.body-B02_R {
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.body-B03_B {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+.body-B03_SB {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+.body-B03_R {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+/* --- Caption Styles --- */
+.caption-C01_M {
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+.caption-C01_R {
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.5;
+}

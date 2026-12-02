@@ -1,0 +1,140 @@
+.question-card {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 24px;
+  border-radius: 12px;
+  border: 1px solid var(--gray-150);
+  background-color: var(--gray-50);
+  font-family: var(--font-family), sans-serif;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: left;
+  box-sizing: border-box;
+}
+
+.question-card.checked {
+  background-color: var(--orange-25) !important;
+  border-color: var(--orange-point) !important;
+}
+
+.question-layout {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  width: 100%;
+}
+
+.question-main-container {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  flex: 1;
+}
+
+.question-q {
+  color: var(--gray-800);
+  flex-shrink: 0;
+  line-height: 1.5;
+}
+
+.checked .question-q {
+  color: var(--orange-point);
+}
+
+.question-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  flex: 1;
+}
+
+.question-text-area {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.question-text {
+  color: var(--gray-800);
+  margin: 0;
+  line-height: 1.5;
+}
+
+.checked .question-text {
+  color: var(--orange-point);
+}
+
+.question-context {
+  color: var(--gray-800);
+  margin: 0;
+  line-height: 1.5;
+}
+
+.check-icon {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+}
+
+.question-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.quote-section {
+  display: flex !important;
+  justify-content: flex-start !important;
+  gap: 8px !important;
+  align-self: stretch !important;
+  align-items: stretch !important; /* Stretches the bar */
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.quote-section .quote-bar {
+  width: 2px !important;
+  height: auto !important; /* Overrides the global height: 42px from ReviewDetailPage.css */
+  background-color: var(--gray-700) !important;
+  flex-shrink: 0 !important;
+  margin: 0 !important;
+  border-radius: 1px !important;
+}
+
+.quote-section .quote-text {
+  color: var(--Gray-scale-gray-700, #6E6C6C) !important;
+  font-family: Pretendard !important;
+  font-size: 14px !important;
+  font-style: normal !important;
+  font-weight: 400 !important;
+  line-height: 150% !important;
+  margin-top: -2px !important;
+  margin-bottom: -2px !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  text-align: left !important;
+  display: block !important;
+  padding: 0 !important;
+  width: auto !important;
+  flex: 1 !important;
+}
+
+.divider-line {
+  width: 100%;
+  height: 1.2px;
+  border-top: 1.2px dotted var(--gray-200);
+  background-color: transparent;
+}
+
+.tag-section {
+  display: flex;
+  gap: 4px;
+  color: var(--gray-400);
+}
+
+.tag-separator {
+  color: var(--gray-400);
+}

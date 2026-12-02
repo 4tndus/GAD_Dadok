@@ -1,0 +1,252 @@
+.book-select-container {
+  width: 100%;
+  min-height: 100vh; /* height를 min-height로 변경 */
+  background-color: var(--background, #F7F7F7);
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto; /* 세로 스크롤 허용 */
+}
+
+.book-select-main {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding-bottom: 12.2vh; /* 125px -> 12.2vh (1024px 기준) */
+}
+
+
+.book-select-content-wrapper {
+  width: 480px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 46px;
+  margin-top: 29vh; /* GNB로부터 297px 거리 (1024px 기준 약 29vh) */
+  transition: all 0.3s ease;
+}
+
+.book-select-content-wrapper.has-results {
+  width: 1050px; /* 검색 결과가 있을 때 너비 확장 (Figma 기준) */
+  margin-top: 5.9vh; /* 80px -> 60px -> 5.9vh (1024px 기준) */
+}
+
+/* 단계 표시 스타일 */
+.onboarding-step-indicator {
+  width: 100%;
+  height: 24px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.step-text {
+  font-family: 'Pretendard', sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--gray-300) !important;
+  text-align: center;
+}
+
+.book-select-body {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 28px; /* 타이틀과 검색창 사이 간격 */
+  align-items: center;
+}
+
+.book-select-header-text {
+  width: 100%;
+  text-align: center;
+}
+
+.book-select-title {
+  color: var(--gray-950);
+  font-family: 'Pretendard', sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.4;
+  margin: 0;
+}
+
+/* 검색창 스타일 */
+.search-bar-container {
+  width: 480px; /* 고정 너비 유지 */
+}
+
+/* 검색 결과 섹션 스타일 */
+.search-results-section {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 23px;
+  margin-top: 40px; /* 기존 75px에서 축소 */
+}
+
+.search-results-header {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.search-results-title {
+  font-family: 'Pretendard', sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.searched-term {
+  color: var(--orange-point); /* orange-point */
+  font-weight: 600; /* SemiBold */
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.search-suffix {
+  color: var(--gray-900); /* gray-900 */
+  font-weight: 400; /* Regular */
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.search-pagination-icons {
+  display: flex;
+  gap: 5px;
+}
+
+.pagination-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+}
+
+.pagination-btn svg path {
+  stroke: var(--gray-900);
+}
+
+.search-results-list {
+  width: 100%;
+  display: flex;
+  gap: 18px; /* 카드 사이 간격 (Figma 기준) */
+  overflow-x: hidden; /* 수동 스크롤 방지 */
+  padding-bottom: 10px;
+  scroll-behavior: smooth;
+}
+
+/* 스크롤바 숨기기 */
+.search-results-list::-webkit-scrollbar {
+  display: none;
+}
+.search-results-list {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* 시작하기 버튼 스타일 (인터랙션 포함) */
+.book-select-button-group {
+  width: 282px; /* 디자인 가이드 수치 */
+  margin-top: 19px; /* 전체 간격 65px 조정을 위한 여백 */
+}
+
+.book-select-start-btn {
+  width: 100%;
+  height: 52px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Pretendard', sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.book-select-start-btn.disabled {
+  background-color: var(--gray-150);
+  color: var(--gray-300);
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.book-select-start-btn.active {
+  background-color: var(--orange-point);
+  color: var(--white);
+}
+
+.book-select-start-btn.active:hover {
+  background-color: var(--orange-600);
+}
+
+/* 검색 결과 없음 스타일 */
+.no-results-container {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  margin-top: 60px; /* 기존 100px에서 축소 */
+  animation: fadeIn 0.5s ease;
+}
+
+.no-results-text {
+  font-family: 'Pretendard', sans-serif;
+  font-size: 16px;
+  color: var(--gray-500);
+  text-align: center;
+  line-height: 1.6;
+}
+
+.no-results-text span {
+  color: var(--orange-point);
+  font-weight: 600;
+}
+
+/* 검색 로딩 스타일 */
+.search-loading-container {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 60px; /* 기존 100px에서 축소 */
+}
+
+.loading-spinner {
+  width: 40px;
+  height: 40px;
+  border: 4px solid var(--gray-150);
+  border-top: 4px solid var(--orange-point);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+.loading-text {
+  font-family: 'Pretendard', sans-serif;
+  font-size: 14px;
+  color: var(--gray-500);
+  font-weight: 500;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+

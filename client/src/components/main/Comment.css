@@ -1,0 +1,250 @@
+/* 코멘트 전체 컨테이너 */
+.comment-container {
+  display: flex;
+  width: 100%; /* 🚩 가로 너비를 100%로 확장하여 우측 패딩 끝까지 닿도록 함 */
+  flex-direction: column;
+  align-items: flex-start;
+  margin-bottom: 36px;
+}
+
+/* 1. 헤더 레이아웃 */
+.comment-container .comment-header {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important; /* 🚩 space-between으로 인해 벌어지는 현상 방지 */
+  gap: 12px !important; /* 🚩 모든 요소(프로필-이름-책) 사이 간격 12px 강제 */
+  width: fit-content !important; /* 🚩 헤더가 전체 너비를 차지하지 않도록 설정 */
+}
+
+/* 🔒 자물쇠 전용 헤더 구조 */
+.comment-header .locked-header-content {
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important; /* 🚩 자물쇠-이름 사이 간격도 12px 강제 */
+}
+
+.comment-header .comment-profile-img {
+  width: 28px;
+  height: 28px;
+  border-radius: 28px;
+  border: 1px solid var(--Gray-scale-gray-150, #E6E5E5);
+  background: lightgray no-repeat center/cover;
+  flex-shrink: 0;
+  margin: 0 !important;
+}
+
+.comment-header .comment-nickname {
+  color: var(--Gray-scale-gray-950, #333232);
+  font-family: Pretendard;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 150%;
+  white-space: nowrap;
+  margin: 0 !important;
+}
+
+.comment-header .comment-book-info {
+  display: flex !important;
+  align-items: center !important;
+  gap: 5px !important; /* 🚩 책 제목과 '독서 중' 사이 간격은 5px로 설정 */
+  margin: 0 !important;
+}
+
+.comment-header .comment-book-title {
+  color: var(--Gray-scale-gray-600, #797777);
+  font-family: Pretendard;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 150%;
+  margin: 0 !important;
+}
+
+.comment-header .comment-reading-status {
+  color: var(--Gray-scale-gray-500, #949292);
+  font-family: Pretendard;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 150%;
+  margin: 0 !important;
+}
+
+/* 2. 본문 영역 (세로선 포함) */
+.comment-body-wrapper {
+  display: flex;
+  padding-left: 14px; /* 프사 중앙 정렬 */
+  flex-direction: column;
+  align-items: flex-start;
+  align-self: stretch;
+  width: 100%;
+  box-sizing: border-box; /* 🚩 패딩으로 인한 너비 초과 방지 */
+}
+
+.comment-body-content {
+  display: flex;
+  /* 🚩 헤더와 본문 사이 상단 간격 16px 적용 */
+  padding: 16px 0 0 23px; 
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px; /* 각 기록(구절+코멘트 한 묶음) 사이 간격 */
+  border-left: 1.4px solid var(--Gray-scale-gray-200, #D7D7D7);
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.comment-row {
+  display: flex;
+  width: 100%;
+  flex-direction: column; /* 🚩 구절과 코멘트를 세로로 배치하기 위해 컬럼으로 변경 */
+  align-items: flex-start;
+  gap: 8px;
+  position: relative;
+}
+
+.comment-content-row {
+  display: flex;
+  width: 100%;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.comment-text {
+  color: var(--Gray-scale-gray-950, #333232);
+  font-family: Pretendard;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 150%;
+  flex: 1; 
+  white-space: pre-wrap;
+  word-break: keep-all;
+}
+
+/* 수정 모드 레이아웃 */
+.comment-edit-container {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  padding-right: 20px;
+}
+
+.edit-label {
+  font-size: 12px;
+  color: #949292;
+  margin-bottom: 4px;
+}
+
+.comment-edit-textarea {
+  width: 100%;
+  border: 1px solid var(--Gray-scale-gray-200, #D7D7D7);
+  border-radius: 8px;
+  padding: 12px;
+  font-family: Pretendard;
+  font-size: 14px;
+  resize: vertical;
+  min-height: 40px;
+  outline: none;
+  background-color: white;
+}
+
+.comment-edit-textarea.large {
+  font-size: 16px;
+  min-height: 80px;
+}
+
+.comment-edit-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.comment-edit-actions button {
+  padding: 4px 12px;
+  border-radius: 4px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.btn-save {
+  background-color: #5A473D;
+  color: white;
+  border: none;
+}
+
+.btn-cancel-edit {
+  background-color: white;
+  color: #797777;
+  border: 1px solid #D7D7D7;
+}
+
+.comment-time-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+  margin-top: 4px;
+}
+
+.comment-time {
+  color: var(--Gray-scale-gray-400, #A5A4A4);
+  font-family: Pretendard;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 150%;
+}
+
+.comment-menu-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-width: 18px; /* 🚩 더보기 아이콘이 없을 때도 동일한 간격을 유지하기 위해 최소 너비 설정 */
+}
+
+.comment-menu-dropdown {
+  position: absolute;
+  top: calc(100% + 8px); /* 🚩 해당 아이콘 영역으로부터 8px 밑 */
+  right: 0; /* 🚩 오른쪽 정렬 */
+  z-index: 100; /* 🚩 다른 요소 위에 확실히 뜨도록 z-index 설정 */
+  
+  /* 🚩 피그마 레이아웃 */
+  display: inline-flex;
+  padding: 8px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  
+  /* 🚩 피그마 스타일 */
+  border-radius: 8px;
+  border: 1px solid var(--Gray-scale-gray-200, #D7D7D7);
+  background: var(--Gray-scale-White, #FFF);
+  box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.08); /* 🚩 드롭다운의 입체감을 위한 부드러운 그림자 */
+}
+
+.comment-menu-item {
+  /* 🚩 피그마 드롭다운 내부 요소 레이아웃 */
+  display: flex;
+  min-width: 80px;
+  padding: 5px 10px;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 10px;
+  box-sizing: border-box;
+  border-radius: 6px;
+  
+  color: var(--Gray-scale-gray-800, #565454);
+  font-family: Pretendard;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 140%;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.15s ease-in-out;
+}
+
+.comment-menu-item:hover {
+  background-color: var(--Gray-scale-gray-100, #F2F1F1); /* 🚩 호버 효과 */
+}
+
+.comment-menu-item.delete {
+  color: var(--orange-point, #F8675A); /* 🚩 삭제하기는 주황색 포인트 */
+}

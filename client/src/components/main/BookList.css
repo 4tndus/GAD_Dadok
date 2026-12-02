@@ -1,0 +1,60 @@
+/* 탭들을 가로로 나열하는 전체 컨테이너 */
+.tab-container {
+  display: flex;
+  align-items: center;
+  gap: 24px; /* 🚩 피그마: 탭 사이 간격 24px */
+  width: 100%;
+  border-bottom: 1px solid var(--Gray-scale-gray-100, #F2F1F1); 
+  box-sizing: border-box;
+}
+
+/* 탭 아이템 공통 */
+.tab-item {
+  display: flex;
+  padding: 14px 0; /* 🚩 피그마: 상하 패딩 14px */
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  
+  /* 🚩 피그마 폰트 스펙: Pretendard, 16px, line-height 150% */
+  text-align: center;
+  font-family: Pretendard;
+  font-size: 16px;
+  font-style: normal;
+  line-height: 150%; 
+  
+  /* 🚩 바닥 보더를 탭 아이템에 직접 적용 (텍스트 길이에 맞춤) */
+  border-bottom: 1.8px solid transparent; 
+  margin-bottom: -1px; /* 부모 border-bottom과 겹치게 처리 */
+  transition: all 0.2s ease-in-out;
+  
+  /* 🚩 15글자 이상 줄임표 처리 (JS에서 처리하므로 CSS는 유연하게 유지) */
+  white-space: nowrap; 
+}
+
+/* 활성화 상태 (Active) */
+.tab-item.active {
+  color: var(--Gray-scale-gray-950, #333232);
+  /* 🚩 피그마: SemiBold (600) */
+  font-weight: 600;
+  border-bottom: 1.8px solid var(--Gray-scale-gray-950, #333232);
+}
+
+/* 비활성화 상태 (Inactive) */
+.tab-item.inactive {
+  color: var(--Gray-scale-gray-600, #797777);
+  /* 🚩 피그마: Regular (400) */
+  font-weight: 400;
+}
+
+/* 대기 중 상태 (Waiting) */
+.tab-item.waiting {
+  color: var(--Gray-scale-gray-400, #B0AFAF);
+  font-weight: 400;
+  pointer-events: none; /* 클릭 불가 */
+}
+
+/* Hover 상태 */
+.tab-item.inactive:hover {
+  color: var(--Gray-scale-gray-950, #333232);
+}

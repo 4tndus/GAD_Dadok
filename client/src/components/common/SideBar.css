@@ -1,0 +1,216 @@
+/* 사이드바 전체 레이아웃 */
+.sidebar-container {
+  display: flex;
+  width: 240px;
+  height: 100%;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  border-right: 1px solid var(--Gray-scale-gray-100, #F2F1F1);
+  background: var(--Gray-scale-gray-50, #FAFAFA);
+  box-sizing: border-box;
+}
+
+.sidebar-top-section {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 16px 12px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.my-meeting-wrapper {
+  display: flex;
+  padding: 10px 12px;
+  justify-content: flex-start;
+  align-items: center;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.my-meeting-text {
+  color: var(--Gray-scale-gray-900, #434141);
+  font-family: Pretendard;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 150%;
+}
+
+.meeting-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  margin-top: 8px;
+}
+
+.meeting-item {
+  display: flex;
+  height: 48px;
+  padding: 11px 10px 13px 10px;
+  align-items: center;
+  gap: 8px;
+  align-self: stretch;
+  border-radius: 8px;
+  cursor: pointer;
+  box-sizing: border-box;
+  transition: all 0.2s ease-in-out;
+}
+
+.meeting-item.inactive:hover {
+  background: var(--Gray-scale-gray-100, #F2F1F1);
+}
+
+.meeting-item.active {
+  background: var(--Key-color-orange-50, #FCF1F1);
+}
+
+.profile-img-container {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  overflow: hidden;
+  background-color: #FAFAFA;
+}
+
+.meeting-profile-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.profile-img {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+}
+
+.meeting-title {
+  width: 140px;
+  font-family: Pretendard;
+  font-size: 16px;
+  line-height: 150%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.meeting-item.active .meeting-title {
+  color: var(--Key-color-orange-point, #F8675A);
+  font-weight: 600;
+}
+
+.meeting-item.inactive .meeting-title {
+  color: var(--Gray-scale-gray-800, #565454);
+  font-weight: 400;
+}
+
+/* 🟠 독서 모임 추가 버튼 */
+.add-meeting-btn {
+  display: flex;
+  margin-top: 16px;
+  width: 100%;
+  height: 48px;
+  padding-left: 14px;
+  justify-content: flex-start;
+  align-items: center;
+  align-self: stretch;
+  border: none;
+  border-radius: 8px;
+  background: linear-gradient(90deg, #F8675A 0%, #F45B4D 100%);
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+
+.add-meeting-text {
+  color: var(--Gray-scale-gray-50, #FAFAFA);
+  font-family: Pretendard;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 150%;
+  z-index: 2;
+  position: relative;
+}
+
+.illust-wrapper {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 84px;
+  height: 48px;
+  pointer-events: none;
+}
+
+/* 🚩 meet-add-img 스타일 */
+.meet-add-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+/* 👤 하단 프로필 섹션 */
+.sidebar-bottom-section {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.logout-button-wrapper {
+  padding: 0 20px 12px 20px;
+}
+
+.logout-btn {
+  background: none;
+  border: none;
+  color: var(--Gray-scale-gray-500, #949292);
+  font-family: Pretendard;
+  font-size: 12px;
+  font-weight: 400;
+  cursor: pointer;
+  padding: 4px 0;
+  transition: color 0.2s;
+}
+
+.logout-btn:hover {
+  color: var(--Key-color-orange-point, #F8675A);
+}
+
+.my-profile-section {
+  display: flex;
+  height: 72px;
+  padding: 0 16px 0 24px; /* 🚩 피그마: 좌 24px, 우 16px 반영 */
+  justify-content: space-between;
+  align-items: center;
+  align-self: stretch;
+  border-top: 1px solid var(--Gray-scale-gray-100, #F2F1F1);
+  background: var(--Gray-scale-gray-50, #FAFAFA);
+}
+
+.profile-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.user-name {
+  color: var(--Gray-scale-gray-900, #434141);
+  font-family: Pretendard;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 150%;
+  white-space: nowrap;
+}
+
+.chevron-icon {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-shrink: 0;
+  padding: 8px;
+  margin-right: -8px;
+}

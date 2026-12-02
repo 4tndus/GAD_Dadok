@@ -1,0 +1,186 @@
+.book-info {
+  width: 160px;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 0 !important;
+  cursor: pointer;
+}
+
+.book-info-cover-wrapper {
+  display: flex !important;
+  width: 160px !important;
+  height: 235px !important;
+  flex-shrink: 0 !important;
+  aspect-ratio: 32 / 47 !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  align-items: center !important;
+  align-self: stretch !important;
+  border: 2px solid var(--gray-200) !important;
+  border-radius: 0 8px 8px 0 !important;
+  overflow: hidden !important;
+  background-color: var(--white) !important;
+  box-sizing: border-box !important;
+  margin-bottom: 11px !important;
+}
+
+.book-info.selected .book-info-cover-wrapper {
+  border: 2px solid var(--orange-point) !important;
+}
+
+.book-info-cover {
+  width: 100%;
+  height: 100%;
+}
+
+.book-info-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.book-info .book-info-content {
+  width: 100%;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 11px !important;
+  margin-top: 0 !important;
+}
+
+/* --- 제목 스타일 --- */
+.book-info-title {
+  margin: 0 !important;
+  color: var(--gray-900) !important;
+  overflow: hidden !important;
+  white-space: nowrap !important;
+  display: block !important;
+  text-overflow: ellipsis !important;
+  -webkit-mask-image: none !important;
+  mask-image: none !important;
+}
+
+/* 글자가 넘칠 때만 디폴트 상태에서도 그라데이션 적용 */
+.book-info-title.has-scroll {
+  -webkit-mask-image: linear-gradient(to right, rgba(0, 0, 0, 1) 85%, rgba(0, 0, 0, 0) 100%) !important;
+  mask-image: linear-gradient(to right, rgba(0, 0, 0, 1) 85%, rgba(0, 0, 0, 0) 100%) !important;
+  -webkit-mask-size: 100% 100% !important;
+  mask-size: 100% 100% !important;
+}
+
+/* 기본 상태는 inline으로 두어 말줄임표 ... 출력 보장 */
+.book-info-title span.marquee-span {
+  display: inline !important;
+  pointer-events: none;
+  transition: none !important;
+}
+
+/* 개별 호버 시 말줄임표 해제 및 흘러가는 애니메이션 시작 */
+.book-info-title:hover {
+  text-overflow: clip !important;
+}
+
+.book-info-title:hover span.marquee-span {
+  display: inline-block !important;
+  max-width: none !important;
+  white-space: nowrap !important;
+  animation: marquee-title var(--scroll-duration, 0s) linear infinite forwards !important;
+}
+
+/* --- 상세 정보 영역 --- */
+.book-info-details {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 0 !important;
+}
+
+.book-info-detail-item {
+  display: flex;
+  gap: 5px;
+  align-items: flex-start;
+}
+
+.book-info-detail-item .detail-label {
+  display: inline-block !important;
+  width: 25px !important;
+  color: var(--Gray-scale-gray-500, #949292) !important;
+  font-family: Pretendard !important;
+  font-size: 14px !important;
+  font-style: normal !important;
+  font-weight: 400 !important;
+  line-height: 150% !important;
+  flex-shrink: 0 !important;
+}
+
+.book-info-detail-item .detail-value {
+  color: var(--Gray-scale-gray-800, #565454) !important;
+  font-family: Pretendard !important;
+  font-size: 14px !important;
+  font-style: normal !important;
+  font-weight: 400 !important;
+  line-height: 150% !important;
+  overflow: hidden !important;
+  white-space: nowrap !important;
+  flex: 1 !important;
+  display: block !important;
+  text-overflow: ellipsis !important;
+  -webkit-mask-image: none !important;
+  mask-image: none !important;
+}
+
+/* 저자/출판사 글자가 넘칠 때만 디폴트 상태에서도 그라데이션 적용 */
+.book-info-detail-item .detail-value.has-scroll {
+  -webkit-mask-image: linear-gradient(to right, rgba(0, 0, 0, 1) 85%, rgba(0, 0, 0, 0) 100%) !important;
+  mask-image: linear-gradient(to right, rgba(0, 0, 0, 1) 85%, rgba(0, 0, 0, 0) 100%) !important;
+  -webkit-mask-size: 100% 100% !important;
+  mask-size: 100% 100% !important;
+}
+
+/* 기본 상태는 inline으로 두어 말줄임표 ... 출력 보장 */
+.book-info-detail-item .detail-value span.marquee-span {
+  display: inline !important;
+  pointer-events: none;
+  transition: none !important;
+  font-family: inherit !important;
+  font-size: inherit !important;
+  font-style: inherit !important;
+  font-weight: inherit !important;
+  line-height: inherit !important;
+  color: inherit !important;
+}
+
+/* 개별 호버 시 말줄임표 해제 및 흘러가는 애니메이션 시작 */
+.book-info-detail-item .detail-value:hover {
+  text-overflow: clip !important;
+}
+
+.book-info-detail-item .detail-value:hover span.marquee-span {
+  display: inline-block !important;
+  max-width: none !important;
+  white-space: nowrap !important;
+  animation: marquee-detail var(--scroll-duration, 0s) linear infinite forwards !important;
+}
+
+/* --- 애니메이션 키프레임 --- */
+@keyframes marquee-title {
+  0%, 15% {
+    transform: translateX(0);
+  }
+  70%, 85% {
+    transform: translateX(min(0px, calc(-100% + 160px - 30px)));
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+@keyframes marquee-detail {
+  0%, 15% {
+    transform: translateX(0);
+  }
+  70%, 85% {
+    transform: translateX(min(0px, calc(-100% + 130px - 30px)));
+  }
+  100% {
+    transform: translateX(0);
+  }
+}

@@ -1,0 +1,471 @@
+.meeting-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.meeting-modal-container {
+  display: flex;
+  width: 438px;
+  padding: 18px 24px 24px 24px;
+  flex-direction: column;
+  align-items: flex-end;
+  border-radius: 12px;
+  background: var(--Gray-scale-gray-50, #FAFAFA);
+  box-shadow: 0 0 10px 0 rgba(175, 144, 141, 0.16);
+  position: relative;
+}
+
+.meeting-modal-close-btn {
+  display: flex;
+  width: 24px;
+  height: 24px;
+  padding: 4px;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  margin-bottom: 0px;
+}
+
+.meeting-modal-close-btn svg {
+  width: 12px;
+  height: 12px;
+  fill: var(--Gray-scale-gray-600, #797777);
+}
+
+.meeting-modal-title {
+  align-self: stretch;
+  color: var(--Gray-scale-gray-900, #434141);
+  font-family: Pretendard;
+  font-size: 18px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 150%;
+  /* 순서: 위(0) 오른쪽(0) 아래(34px) 왼쪽(0) */
+  margin: 0 0 34px 0; 
+  text-align: left;
+}
+
+.meeting-modal-profile-section {
+  display: flex;
+  justify-content: center;
+  align-self: stretch;
+  margin-bottom: 19px;
+}
+
+.meeting-modal-image-container-outer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.meeting-modal-image-container {
+  position: relative;
+  width: 103px;
+  height: 103px;
+}
+
+.meeting-modal-image-circle {
+  width: 103px;
+  height: 103px;
+  background-color: var(--white, #FFFFFF);
+  border: 1px solid var(--gray-200, #D7D7D7);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.meeting-modal-preview-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.meeting-modal-placeholder-icon {
+  width: 55.591px;
+  height: 53.569px;
+  object-fit: contain;
+}
+
+.meeting-modal-camera-badge {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  width: 24px;
+  height: 24px;
+  padding: 6.667px 4.667px;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 6.667px;
+  background-color: var(--orange-point, #F8675A);
+  border-radius: 50%;
+  box-sizing: border-box;
+  cursor: pointer;
+}
+
+.meeting-modal-camera-badge svg {
+  width: 13.658px;
+  height: 10.641px;
+  flex-shrink: 0;
+}
+
+.meeting-modal-image-delete-text-btn {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px 8px;
+  color: var(--gray-400, #C1C0C0);
+  font-family: 'Pretendard', sans-serif;
+  transition: color 0.2s ease;
+}
+
+.meeting-modal-image-delete-text-btn:hover {
+  color: var(--gray-600, #797777);
+}
+
+.meeting-modal-input-section {
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 12px;
+}
+
+.meeting-modal-label {
+  color: var(--Gray-scale-gray-500, #949292);
+  font-family: Pretendard;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 150%; /* 21px */
+  text-align: left;
+}
+
+/* 1. 인풋을 감싸는 박스 수정 */
+.meeting-modal-input-box {
+  display: flex;
+  height: 52px;
+  
+  /* padding: 16px 20px; ❌ 기존 코드를 아래처럼 수정 */
+  padding: 0 20px;         /* ✨ 위아래 패딩은 0, 좌우 패딩만 20px 유지 */
+  
+  justify-content: space-between;
+  align-items: center;     /* 👈 어차피 이 친구가 알아서 완벽하게 위아래 정중앙을 맞춰줍니다! */
+  align-self: stretch;
+  border-radius: 8px;
+  border: 1px solid var(--Gray-scale-gray-200, #D7D7D7);
+  background: var(--Gray-scale-gray-50, #FAFAFA);
+}
+
+.meeting-modal-input-box:focus-within {
+  border-color: var(--Gray-scale-gray-600, #797777); /* 기존 포커스 스타일이 없어서 추가 제안하거나 맞춰서 작성 */
+  border-color: var(--Key-color-orange-point, #F8675A);
+}
+
+.meeting-modal-input-box.error {
+  border-color: var(--Key-color-orange-point, #F8675A);
+}
+
+.meeting-modal-error-text {
+  color: var(--Key-color-orange-point, #F8675A);
+  font-family: Pretendard;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 150%;
+  text-align: left;
+  margin: 0;
+}
+
+.meeting-modal-input {
+  flex: 1;
+  border: none;
+  background: none;
+  outline: none;
+  
+  padding: 0; /* ✨ 인풋 자체에 붙어있는 미세한 기본 패딩까지 0으로 완전히 제거 */
+  
+  color: var(--Gray-scale-gray-900, #434141);
+  font-family: Pretendard;
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 150%; 
+}
+
+.meeting-modal-input::placeholder {
+  color: var(--Gray-scale-gray-400, #C1C0C0);
+}
+
+.meeting-modal-input-tools {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.meeting-modal-char-count {
+  color: var(--Gray-scale-gray-600, #797777);
+  font-family: Pretendard;
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 150%; /* 24px */
+}
+
+.meeting-modal-delete-btn {
+  display: flex;
+  width: 24px;
+  height: 24px;
+  padding: 4px;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.meeting-modal-save-btn {
+  display: flex;
+  width: 135px; /* 🚩 100%에서 135px로 고정 */
+  height: 44px;
+  padding: 10px 22px;
+  justify-content: center;
+  align-items: center;
+  gap: 2px;
+  border-radius: 8px;
+  border: none;
+  font-family: Pretendard;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  /* 🚩 우측 정렬은 부모의 align-items: flex-end로 인해 기본 적용됨 */
+}
+
+.meeting-modal-save-btn.active {
+  background: var(--Key-color-orange-point, #F8675A);
+  color: #FFFFFF;
+}
+
+.meeting-modal-save-btn.disabled {
+  background: var(--Gray-scale-gray-100, #E5E5E5);
+  color: var(--Gray-scale-gray-400, #C1C0C0);
+  cursor: not-allowed;
+}
+
+/* ========================================= */
+/* 3. 모임 삭제 영역 */
+/* ========================================= */
+.meeting-modal-divider {
+  align-self: stretch; /* 부모 컨테이너(padding 24px) 내에서 꽉 차게 */
+  height: 0;
+  border-top: 1px solid var(--Gray-scale-gray-150, #E6E5E5);
+  margin: 18px 0; /* 좌우 auto 대신 stretch 활용 */
+  flex-shrink: 0;
+}
+
+.meeting-modal-delete-title {
+  align-self: stretch;
+  color: var(--Gray-scale-gray-900, #434141);
+  font-family: Pretendard;
+  margin-bottom: 4px;
+  text-align: left;
+}
+
+.meeting-modal-delete-desc {
+  align-self: stretch;
+  color: var(--Gray-scale-gray-500, #949292);
+  font-family: Pretendard;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 150%;
+  margin-bottom: 12px;
+  text-align: left;
+}
+
+.meeting-modal-delete-confirm-btn {
+  display: flex;
+  width: 135px;
+  height: 44px;
+  justify-content: center;
+  align-items: center;
+  border-radius: 8px;
+  background: var(--Gray-scale-gray-150, #E6E5E5);
+  color: var(--Gray-scale-gray-800, #565454);
+  border: none;
+  cursor: pointer;
+  font-family: Pretendard;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 150%;
+  transition: background-color 0.2s;
+}
+
+.meeting-modal-delete-confirm-btn:hover:not(:disabled) {
+  background: var(--Gray-scale-gray-200, #D7D7D7);
+}
+
+.meeting-modal-delete-confirm-btn:disabled {
+  background: var(--Gray-scale-gray-150, #E6E5E5);
+  color: var(--Gray-scale-gray-400, #A5A4A4);
+  cursor: not-allowed;
+}
+
+/* ========================================= */
+/* 4. 모임 삭제 확인 입력창 */
+/* ========================================= */
+.meeting-modal-delete-confirm-box {
+  display: flex;
+  width: 100%;
+  padding: 18px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  border-radius: 6px;
+  background: var(--Gray-scale-gray-100, #F2F1F1);
+  box-sizing: border-box;
+  margin-bottom: 12px; /* 버튼과의 간격 12px */
+}
+
+.meeting-modal-delete-confirm-instruction {
+  align-self: stretch;
+  color: var(--Gray-scale-gray-600, #797777);
+  font-family: Pretendard;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 150%;
+  text-align: left;
+}
+
+.meeting-modal-delete-confirm-instruction span {
+  font-weight: 500;
+  color: var(--Gray-scale-gray-900, #434141);
+}
+
+.meeting-modal-delete-confirm-input {
+  width: 100%;
+  height: 52px;
+  padding: 0 20px;
+  border-radius: 8px;
+  border: 1px solid var(--Gray-scale-gray-200, #D7D7D7);
+  background: var(--Gray-scale-gray-50, #FAFAFA);
+  box-sizing: border-box;
+  outline: none;
+  font-family: Pretendard;
+  font-size: 16px;
+  color: var(--Gray-scale-gray-900, #434141);
+}
+
+.meeting-modal-delete-confirm-input::placeholder {
+  color: var(--Gray-scale-gray-400, #C1C0C0);
+}
+
+.meeting-modal-delete-confirm-btn.danger-active {
+  background: var(--Key-color-orange-point, #F8675A);
+  color: #FFFFFF;
+}
+
+/* readonly view style */
+.meeting-modal-input-box.readonly {
+  background: var(--Gray-scale-gray-100, #F2F1F1);
+  border-color: var(--Gray-scale-gray-200, #D7D7D7);
+}
+.meeting-modal-input-box.readonly .meeting-modal-input {
+  color: var(--Gray-scale-gray-600, #797777);
+  cursor: default;
+}
+
+/* ========================================= */
+/* 5. 모임 정보 안내 툴팁 (일반 멤버용) */
+/* ========================================= */
+.meeting-modal-title-info-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.info-tooltip-container {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.info-tooltip-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.info-tooltip-btn svg {
+  width: 19.653px;
+  height: 19.653px;
+  fill: var(--Gray-scale-gray-500, #949292);
+}
+
+.info-tooltip-box {
+  white-space: nowrap;
+  background-color: var(--Gray-scale-gray-950, #333232);
+  color: var(--Gray-scale-gray-50, #FAFAFA);
+  text-align: left;
+  border-radius: 8px;
+  padding: 8px 16px;
+  position: absolute;
+  z-index: 10;
+  top: calc(100% + 8px); /* 아이콘 하단에 배치 */
+  left: 50%;
+  transform: translateX(-50%) translateY(-4px);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.15);
+  font-family: Pretendard;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.info-tooltip-box.show {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* 툴팁 말꼬리 화살표 */
+.info-tooltip-box::after {
+  content: "";
+  position: absolute;
+  bottom: 100%;          /* 툴팁 상단에 화살표 위치 */
+  left: 50%;
+  transform: translateX(-50%);
+  border-width: 6px;
+  border-style: solid;
+  border-color: transparent transparent var(--Gray-scale-gray-950, #333232) transparent; /* 위쪽을 가리키는 화살표 */
+}

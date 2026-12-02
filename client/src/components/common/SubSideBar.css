@@ -1,0 +1,152 @@
+.sub-sidebar-container {
+  width: 288px;
+  border-radius: 12px;
+  background: var(--Gray-scale-gray-50, #FAFAFA);
+  box-shadow: 0px 0px 10px 0px rgba(135, 135, 135, 0.20);
+  
+  position: fixed;
+  top: 84px;
+  bottom: 33px; /* 🚩 핵심: 화면 아래까지 쭉 늘어나게 높이 유연화 */
+  right: 33px;
+  
+  z-index: 1000;
+  box-sizing: border-box;
+  padding: 46px 0 24px 36px; /* 왼쪽 36px, 위쪽 46px */
+  display: flex;
+  flex-direction: column;
+
+  /* 🚩 애니메이션 추가 */
+  transform: translateX(calc(100% + 40px)); /* 화면 밖으로 밀어둠 */
+  opacity: 0;
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease;
+  pointer-events: none; /* 닫혀있을 때는 클릭 방지 */
+}
+
+.sub-sidebar-container.open {
+  transform: translateX(0);
+  opacity: 1;
+  pointer-events: auto; /* 열려있을 때만 클릭 가능 */
+}
+
+/* 1. 모임명 */
+.sub-sidebar-group-name {
+  color: var(--Gray-scale-gray-900, #434141);
+  font-family: Pretendard;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 140%;
+  margin: 0;
+  margin-bottom: 53px; /* 53px 아래 모임장 텍스트 */
+}
+
+/* 스크롤 영역 (하단 설정 버튼과 겹치지 않게 마진 추가) */
+.sub-sidebar-scroll-area {
+  flex: 1;
+  overflow-y: auto;
+  margin-bottom: 80px; 
+}
+
+.member-section {
+  display: flex;
+  flex-direction: column;
+}
+
+.leader-section {
+  margin-bottom: 40px; /* 40px 아래 멤버 리스트 */
+}
+
+/* 라벨 공통 (모임장) */
+.section-label {
+  color: var(--Key-color-orange-400, #F9857B);
+  font-family: Pretendard;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 150%;
+  margin-bottom: 16px; /* 16px 아래 프로필 */
+}
+
+/* 🚩 추가: 모임 멤버 라벨 색상 (회색) */
+.member-label {
+  color: var(--Gray-scale-gray-400, #A5A4A4); 
+}
+
+/* 프로필 행 */
+.profile-item {
+  display: flex;
+  align-items: center;
+  gap: 9px; /* 프로필 옆 닉네임 9px */
+  margin-bottom: 16px;
+}
+
+/* 프로필 이미지 (모임장, 멤버) */
+.avatar-img {
+  width: 36px;
+  height: 36px;
+  border-radius: 36px;
+  border: 1px solid var(--gray-100, #F2F1F1);
+  background-color: lightgray;
+  background-size: cover;
+  background-position: center;
+  flex-shrink: 0;
+}
+
+/* 닉네임 텍스트 */
+.nickname {
+  color: var(--Gray-scale-gray-900, #434141);
+  font-family: Pretendard;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 150%;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.leader-tag {
+  display: inline-flex;
+  padding: 2px 6px;
+  justify-content: center;
+  align-items: center;
+  border-radius: 4px;
+  background: var(--Key-color-orange-100, #FEECEB);
+  color: var(--Key-color-orange-400, #F9857B);
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.member-list {
+  display: flex;
+  flex-direction: column;
+}
+
+/* 4. 하단 모임 설정 버튼 영역 (가장 아래에서 24px 위) */
+.sub-sidebar-settings-wrapper {
+  position: absolute;
+  bottom: 24px;
+  left: 24px; /* 버튼을 중앙쯤 맞추기 위한 여백 (디자인 스펙 유지) */
+}
+
+.settings-button {
+  display: flex;
+  width: 240px;
+  padding: 13px 12px;
+  align-items: center;
+  gap: 8px;
+  border-radius: 8px;
+  background: var(--Gray-scale-gray-50, #FAFAFA);
+  border: none;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.settings-button:hover {
+  background: var(--Gray-scale-gray-100, #F2F1F1);
+}
+
+.settings-text {
+  color: var(--Gray-scale-gray-500, #949292);
+  font-family: Pretendard;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 150%;
+}

@@ -1,0 +1,158 @@
+/* 타이틀과 버튼 그룹을 감싸는 전체 래퍼 */
+.action-buttons-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end; /* 🚩 버튼 그룹을 오른쪽 끝으로 밀착 */
+  width: 100%;
+  padding: 0; /* 🚩 불필요한 패딩 제거 (부모 padding: 48px 사용) */
+  box-sizing: border-box;
+}
+
+/* 메인 타이틀 스타일 */
+.main-title {
+  font-family: Pretendard;
+  font-size: 24px; /* 피그마 사이즈 확인 필요, 임시 지정 */
+  font-weight: 700;
+  color: var(--Gray-scale-gray-900, #434141);
+  margin: 0;
+  white-space: nowrap; /* 타이틀 줄바꿈 방지 */
+}
+
+/* 버튼 묶음 (간격 10px) */
+.action-button-group {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-shrink: 0; /* 버튼 그룹이 찌그러지지 않게 설정 */
+}
+
+/* =========================================
+   1. 기록하기 버튼 스타일 (Gray 버전)
+========================================= */
+.btn-record {
+  display: inline-flex;
+  padding: 10px 22px 10px 16px; /* 피그마 패딩 반영 */
+  justify-content: center;
+  align-items: center;
+  gap: 2px; /* 아이콘과 텍스트 간격 */
+  border-radius: 8px;
+  border: none; /* 기본 보더 제거 */
+  
+  /* Inactive 상태 (기본) */
+  background: var(--Gray-scale-gray-150, #E6E5E5); /* Inactive일 때 배경색(피그마 참고 지정) */
+  color: var(--Gray-scale-gray-800, #565454);
+  
+  /* 폰트 스타일 */
+  font-family: Pretendard;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 150%;
+  text-align: center;
+  
+  cursor: pointer;
+  transition: all 0.2s ease-in-out; /* 부드러운 상태 전환 */
+}
+
+/* 기록하기 - Hover 상태 */
+.btn-record:hover {
+  background: var(--Gray-scale-gray-200, #D7D7D7);
+}
+
+/* 기록하기 - Active 상태 */
+.btn-record:active {
+  background: var(--Gray-scale-gray-300, #C1C0C0); /* 임의 지정, hover보다 어둡게 */
+}
+
+
+/* =========================================
+   2. 회고 시작하기 버튼 스타일 (Orange 버전)
+========================================= */
+.btn-retro {
+  display: inline-flex;
+  padding: 10px 22px;
+  justify-content: center;
+  align-items: center;
+  border-radius: 8px;
+  border: none;
+  
+  /* Active 상태 (기본) */
+  background: var(--Key-color-orange-point, #F8675A);
+  color: var(--Gray-scale-gray-50, #FAFAFA);
+  
+  /* 폰트 스타일 */
+  font-family: Pretendard;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 150%;
+  text-align: center;
+  
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+}
+
+/* 회고 시작하기 - Hover 상태 (not disabled 조건 추가) */
+.btn-retro:hover:not(:disabled) {
+  background: var(--Key-color-orange-600, #F45B4D);
+}
+
+/* 회고 시작하기 - Inactive 상태 (disabled) */
+.btn-retro:disabled,
+.btn-retro.inactive {
+  background: var(--Gray-scale-gray-150, #E6E5E5);
+  color: var(--Gray-scale-gray-300, #C1C0C0);
+  cursor: not-allowed; /* 클릭 불가 마우스 커서 */
+  pointer-events: none; /* 클릭 이벤트 차단 */
+}
+
+/* 기록하기 비활성화 상태 */
+.btn-record:disabled {
+  background: var(--Gray-scale-gray-150, #E6E5E5);
+  color: var(--Gray-scale-gray-300, #C1C0C0);
+  cursor: default;
+}
+
+/* 툴팁 컨테이너 */
+.btn-record-wrapper {
+  position: relative;
+  display: inline-block;
+}
+
+/* 회고가 시작되어 새로운 기록을 남길 수 없어요 툴팁 */
+.record-tooltip {
+  visibility: hidden;
+  opacity: 0;
+  white-space: nowrap;
+  background-color: var(--Gray-scale-gray-950, #333232);
+  color: var(--Gray-scale-gray-50, #FAFAFA);
+  text-align: left;
+  border-radius: 8px;
+  padding: 8px 16px;
+  position: absolute;
+  z-index: 10;
+  top: calc(100% + 8px); /* 버튼 하단에 배치 */
+  right: 0;              /* 우측 정렬 (버튼 끝과 일치) */
+  left: auto;
+  transform: translateY(-4px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  pointer-events: none;
+  box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.15);
+  line-height: 1.4;
+}
+
+/* 툴팁 말꼬리 화살표 (위쪽 단추 우측 끝부분을 가리키도록 설정) */
+.record-tooltip::after {
+  content: "";
+  position: absolute;
+  bottom: 100%;          /* 툴팁 상단에 화살표 위치 */
+  right: 20px;           /* 화살표를 우측에 배치 */
+  border-width: 6px;
+  border-style: solid;
+  border-color: transparent transparent var(--Gray-scale-gray-950, #333232) transparent; /* 위쪽을 가리키는 화살표 */
+}
+
+/* 호버 시 툴팁 서서히 나타남 */
+.btn-record-wrapper:hover .record-tooltip {
+  visibility: visible;
+  opacity: 1;
+  transform: translateY(0);
+}

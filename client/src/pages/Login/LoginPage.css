@@ -1,0 +1,205 @@
+.login-page-container {
+  width: 100%;
+  min-width: 1024px; /* 전체 레이아웃이 깨지지 않는 최소 너비 설정 */
+  height: 100vh;
+  background-color: var(--background, #F7F7F7);
+  overflow: hidden;
+}
+
+.login-layout {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  padding: 24px;
+  box-sizing: border-box;
+  align-items: flex-start;
+}
+
+/* Left Branding Area */
+.login-left-area {
+  width: 48%; /* 화면 너비에 따라 비례적으로 증가/감소 */
+  min-width: 360px;
+  height: 100%;
+  background-color: var(--orange-point, #F8675A);
+  border-radius: 12px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+}
+
+.login-bg-image-wrapper {
+  position: absolute;
+  top: -199px; /* Figma 스펙 (Y=-199) */
+  left: -272px; /* Figma 스펙 (X=-272) */
+  width: 2026px; /* Figma 스펙 (Width) */
+  height: 1528px; /* Figma 스펙 (Height) */
+  z-index: 0;
+  pointer-events: none;
+}
+
+.login-bg-image {
+  width: 100%;
+  height: 100%;
+  object-fit: fill; /* 지정된 2026x1528 크기를 그대로 유지 */
+}
+
+.login-logo-wrapper {
+  position: absolute;
+  top: 39px; /* Figma 스펙 (Y=39) */
+  left: 41px; /* Figma 스펙 (X=41) */
+  z-index: 10;
+}
+
+
+.login-brand-text {
+  position: absolute;
+  bottom: 49px;
+  left: 47px;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  z-index: 10;
+}
+
+.login-brand-text p {
+  font-family: 'Pretendard', sans-serif;
+  font-size: 40px; /* 고정 크기 */
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--gray-100, #F2F1F1);
+  margin: 0;
+  white-space: nowrap; /* 글자 줄바꿈 방지 */
+}
+
+/* Right Action Area Wrapper */
+.login-right-area {
+  flex: 1; /* 나머지 공간 모두 차지 */
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center; /* 가로 중앙 정렬 */
+  padding-top: 15vh; /* 상단 고정 시작점 */
+}
+
+.login-action-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 341px;
+  gap: 52px; /* Figma 스펙 (495 - 443 = 52px) */
+}
+
+.login-welcome-text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 13px;
+  text-align: center;
+}
+
+.login-welcome-title {
+  font-family: 'Pretendard', sans-serif;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--gray-950, #333232);
+  margin: 0;
+}
+
+.login-welcome-subtitle {
+  font-family: 'Pretendard', sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--gray-600, #797777);
+  margin: 0;
+}
+
+.login-illustration {
+  width: 315px;
+  height: 238px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.login-illustration img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Kakao Login Button */
+.kakao-login-btn {
+  width: 100%;
+  height: 48px;
+  background-color: #FEE500;
+  border-radius: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative; /* 내부 로고 절대 위치를 위해 필요 */
+  border: none;
+  cursor: default; /* 인터랙션 없음 표시 */
+}
+
+.kakao-logo {
+  position: absolute;
+  left: 20px; /* Figma 스펙 */
+  width: 18px;
+  height: 18px;
+}
+
+.kakao-text {
+  font-family: 'Pretendard', sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: rgba(0, 0, 0, 0.85);
+  text-align: center;
+}
+
+/* �߰��� ��ư �����̳� */
+.login-buttons-container {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* �̸��� �α��� ��ư */
+/* Google Login Button */
+.google-login-btn {
+  display: flex;
+  width: 100%;
+  height: 48px;
+  box-sizing: border-box;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  border-radius: 10px;
+  border: 1px solid var(--Gray-scale-gray-150, #E6E5E5);
+  background: var(--Gray-scale-White, #FFF);
+  cursor: pointer;
+}
+
+.google-logo {
+  position: absolute;
+  left: 19px;
+  width: 20px;
+  height: 20px;
+}
+
+.google-text {
+  color: var(--Gray-scale-gray-900, #434141);
+  text-align: center;
+  /* Body/B02/B02_M */
+  font-family: Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 150%; /* 24px */
+  white-space: nowrap;
+}

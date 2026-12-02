@@ -1,0 +1,50 @@
+.session-expired-modal {
+  width: 320px;
+  background-color: #FFFFFF;
+  border-radius: 16px;
+  padding: 32px 24px 24px;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.session-expired-modal .modal-title {
+  font-family: Pretendard;
+  font-size: 20px;
+  font-weight: 700;
+  color: #333232;
+  margin-bottom: 12px;
+}
+
+.session-expired-modal .modal-message {
+  font-family: Pretendard;
+  font-size: 15px;
+  font-weight: 400;
+  color: #6E6C6C;
+  line-height: 1.6;
+  margin-bottom: 32px;
+}
+
+.session-expired-modal .modal-footer {
+  width: 100%;
+}
+
+.session-expired-modal .confirm-btn {
+  width: 100%;
+  padding: 14px;
+  font-family: Pretendard;
+  font-size: 16px;
+  font-weight: 600;
+  color: #FAFAFA;
+  background-color: #F8675A;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.session-expired-modal .confirm-btn:hover {
+  opacity: 0.9;
+}

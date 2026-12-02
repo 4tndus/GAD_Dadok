@@ -1,0 +1,35 @@
+/* TextTab.css 전체 덮어쓰기 */
+
+/* 1. 기본 상태 (inactive) */
+.text-tab {
+  display: flex;
+  width: 88px;
+  height: 64px;
+  justify-content: center;
+  align-items: center;
+  
+  /* 🌟 변수를 못 찾으면 #949292를 쓰라고 안전장치를 걸어줍니다! */
+  color: var(--gray-500, #949292); 
+  text-align: center;
+  font-family: 'Pretendard', sans-serif;
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 400; 
+  line-height: 150%; 
+  
+  cursor: pointer;
+  transition: color 0.2s ease-in-out; 
+}
+
+/* 2. hover 상태 (inactive일 때만 적용) */
+.text-tab:not(.active):hover {
+  /* 🌟 호버 시에도 안전장치 추가! */
+  color: var(--gray-600, #6F7176); 
+}
+
+/* 3. 활성화 상태 (active) */
+.text-tab.active {
+  /* 🌟 오렌지 포인트도 안전장치 추가! */
+  color: var(--orange-point, #F8675A); 
+  font-weight: 600; 
+}

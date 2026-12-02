@@ -1,0 +1,175 @@
+.join-group-container {
+  width: 100%;
+  height: 100vh;
+  background-color: var(--gray-50);
+  display: flex;
+  flex-direction: column;
+}
+
+.join-group-main {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start; /* 상단 정렬로 변경 */
+}
+
+.join-group-content-wrapper {
+  width: 390px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 46px; 
+  margin-top: 16.3vh; /* GNB로부터 167px 거리 (1024px 기준 약 16.3vh) */
+}
+
+/* 1/2 표시를 위한 전용 스타일 */
+.onboarding-step-indicator {
+  width: 100%;
+  height: 24px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.step-text {
+  font-family: 'Pretendard', sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--gray-300) !important; /* 강제로 색상 적용 */
+  text-align: center;
+}
+
+.join-group-body {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 46px;
+  align-items: center;
+}
+
+.join-header-text {
+  width: 269px;
+  display: flex;
+  flex-direction: column;
+  gap: 19px;
+  align-items: center;
+  text-align: center;
+}
+
+.join-group-title {
+  color: var(--gray-950); /* Gray scale/gray-950 */
+  line-height: 1.4;
+  margin: 0;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.join-group-subtitle {
+  color: var(--gray-700); /* Gray scale/gray-700 */
+  line-height: 1.5;
+  margin: 0;
+  font-size: 16px;
+  font-weight: 400;
+}
+
+.code-inputs-container {
+  display: flex;
+  gap: 5px;
+  justify-content: center;
+}
+
+.code-input-box {
+  width: 64px;
+  height: 82px;
+  background-color: var(--gray-50);
+  border: 1px solid var(--gray-200); /* 기본 및 입력 완료 상태: 회색 테두리 */
+  border-radius: 8px;
+  text-align: center;
+  font-family: 'Pretendard', sans-serif;
+  font-size: 24px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--gray-950);
+  outline: none;
+  transition: all 0.2s ease;
+  padding: 0;
+}
+
+.code-input-box:focus {
+  border: 1px solid var(--orange-point) !important; /* 포커스 된 상태가 최우선으로 오렌지색 테두리 적용 */
+}
+
+.code-input-box.has-value {
+  border: 1px solid var(--gray-200);
+  background-color: var(--gray-50);
+}
+
+.code-input-box.error {
+  border: 1px solid var(--orange-point);
+}
+
+.code-error-message {
+  color: var(--orange-point);
+  margin-top: 12px;
+  text-align: center;
+}
+
+.join-group-button-group {
+  width: 100%;
+  display: flex;
+  gap: 12px;
+  margin-top: 19px;
+}
+
+.join-group-prev-btn {
+  width: 96px;
+  height: 52px;
+  background-color: var(--gray-150);
+  color: var(--gray-800);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  font-weight: 600;
+  transition: background-color 0.2s ease;
+}
+
+.join-group-prev-btn:hover {
+  background-color: var(--gray-200);
+}
+
+.join-group-next-btn {
+  flex: 1;
+  height: 52px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s ease;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.join-group-next-btn.disabled {
+  background-color: var(--gray-150);
+  color: var(--gray-300);
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.join-group-next-btn.active {
+  background-color: var(--orange-point);
+  color: var(--white);
+}
+
+.join-group-next-btn.active:hover {
+  background-color: var(--orange-600); /* orange-600 */
+}
+
