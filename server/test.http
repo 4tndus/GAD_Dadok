@@ -1,0 +1,2 @@
+POST http://localhost:5001/api/discussions/1/report
+Content-Type: application/json

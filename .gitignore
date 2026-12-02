@@ -1,0 +1,12 @@
+.env
+docker-compose.yml
+node_modules/
+.env
+.env.local
+package-lock.json
+
+# Google Antigravity local state
+.gemini/
+
+# User uploads
+user_uploads/
